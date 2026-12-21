@@ -1,0 +1,21 @@
+{
+  "name": "Dany's Playground",
+  "short_name": "Dany AI",
+  "description": "Локальный ИИ-чат на базе Gemma, Qwen и других моделей прямо в браузере с офлайн-режимом и превью кода.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E131D",
+  "theme_color": "#0B57D0",
+  "lang": "ru",
+  "categories": ["productivity", "utilities", "developer"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
