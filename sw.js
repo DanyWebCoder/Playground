@@ -1,11 +1,11 @@
-const APP_CACHE = 'danys-playground-shell-v4';
+const APP_CACHE = 'danys-playground-shell-v5';
 const RUNTIME_CACHE = 'danys-playground-runtime-v1';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
