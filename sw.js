@@ -1,5 +1,5 @@
-const APP_CACHE = 'danys-playground-shell-v5';
-const RUNTIME_CACHE = 'danys-playground-runtime-v1';
+const APP_CACHE = 'danys-playground-shell-v6';
+const RUNTIME_CACHE = 'danys-playground-runtime-v2';
 
 const APP_SHELL = [
   './',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Модели Hugging Face идут напрямую (ими управляет transformers-cache)
+  // Веса моделей Hugging Face и API идут напрямую (кэшем управляет transformers-cache)
   if (
     url.hostname.endsWith('huggingface.co') ||
     url.hostname.endsWith('hf.co') ||
@@ -73,7 +73,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Локальная оболочка и иконки
+  // Локальная оболочка
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -92,7 +92,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Рантайм Transformers.js, ONNX WASM и шрифты
+  // Рантайм Transformers.js, ONNX WASM, PDF.js, JSZip, SheetJS и шрифты — кэшируются для офлайна
   if (
     url.hostname === 'cdn.jsdelivr.net' ||
     url.hostname === 'fonts.googleapis.com' ||
