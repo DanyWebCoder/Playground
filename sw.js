@@ -1,17 +1,29 @@
-const APP_CACHE = 'danys-playground-shell-v1';
+const APP_CACHE = 'danys-playground-shell-v3';
 const RUNTIME_CACHE = 'danys-playground-runtime-v1';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(APP_CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) =>
+        Promise.allSettled(
+          APP_SHELL.map((url) =>
+            fetch(url, { cache: 'reload' }).then((res) => {
+              if (res.ok) return cache.put(url, res);
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -38,7 +50,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Веса моделей Hugging Face и API НЕ перехватываем — ими напрямую управляет Transformers.js (transformers-cache)
+  // Модели Hugging Face идут напрямую (ими управляет transformers-cache)
   if (
     url.hostname.endsWith('huggingface.co') ||
     url.hostname.endsWith('hf.co') ||
@@ -65,7 +77,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Локальная оболочка (index.html, manifest.json, icon.svg)
+  // Локальная оболочка и иконки
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -84,7 +96,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Рантайм Transformers.js, ONNX WASM и шрифты — Cache First для настоящего офлайна
+  // Рантайм Transformers.js, ONNX WASM и шрифты
   if (
     url.hostname === 'cdn.jsdelivr.net' ||
     url.hostname === 'fonts.googleapis.com' ||
@@ -93,7 +105,6 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) {
-          // Фоновое обновление только для CSS шрифтов
           if (url.hostname === 'fonts.googleapis.com') {
             fetch(request).then((res) => {
               if (res.ok) caches.open(RUNTIME_CACHE).then((c) => c.put(request, res));
