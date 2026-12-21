@@ -1,4 +1,4 @@
-const APP_CACHE = 'danys-playground-shell-v6';
+const APP_CACHE = 'danys-playground-shell-v8';
 const RUNTIME_CACHE = 'danys-playground-runtime-v2';
 
 const APP_SHELL = [
